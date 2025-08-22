@@ -1,0 +1,28 @@
+.header {
+  width: 1500px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "pretendard";
+  font-weight: 300;
+}
+
+.nav-right {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-right li {
+  color: #8892b1;
+  cursor: pointer;
+}
+
+.nav-right li:hover {
+  color: #61dafb;
+  transition: 0.7s;
+}
+
+.nav-right li span {
+  color: #61dafb;
+}
