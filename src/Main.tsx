@@ -9,7 +9,7 @@ import "./CSS/main.css";
 const Main = () => {
   return (
     <>
-      <Canvas>
+      <Canvas style={{ display: "none" }}>
         <MyElement3D />
       </Canvas>
     </>

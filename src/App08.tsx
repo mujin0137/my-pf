@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as BufferGeometryUtils from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useGLTF, OrbitControls } from "@react-three/drei";
 import Header from "./Header";
-// import Main from "./Main";
+import Main from "./Main";
 import "./CSS/App.css";
 
 /** ===== 파라미터 ===== */
@@ -167,7 +167,7 @@ export default function App() {
   return (
     <>
       <Header />
-      {/* <Main /> */}
+      <Main />
 
       <div style={{ width: "100%", height: "1500px", overflowY: "auto" }}>
         <Canvas
