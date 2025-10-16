@@ -1,0 +1,392 @@
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease-out;
+  cursor: pointer !important; /* 모달 배경 클릭 가능 */
+}
+
+.modal-backdrop * {
+  cursor: auto !important; /* 모달 내 모든 요소에서 커서 표시 */
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 0;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: slideUp 0.3s ease-out;
+  cursor: auto !important; /* 모달 콘텐츠에서 기본 커서 */
+  user-select: text; /* 텍스트 선택 허용 */
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 300;
+  cursor: pointer !important; /* 강제로 포인터 커서 */
+  transition: all 0.3s ease;
+  z-index: 10001;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.modal-header {
+  padding: 30px 40px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    135deg,
+    rgba(97, 218, 251, 0.1) 0%,
+    rgba(206, 236, 41, 0.1) 100%
+  );
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-logo-container {
+  position: absolute;
+  right: 400px;
+  top: -55px;
+  pointer-events: none;
+  /* width: 40px; */
+  /* height: 40px; */
+}
+
+.tab-navigation {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: -10px;
+}
+
+.tab-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  padding: 12px 24px;
+  color: #fff;
+  font-family: "Pretendard", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(97, 218, 251, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(97, 218, 251, 0.2);
+}
+
+.tab-button.active {
+  background: linear-gradient(
+    135deg,
+    rgba(97, 218, 251, 0.2),
+    rgba(206, 236, 41, 0.2)
+  );
+  border-color: rgba(97, 218, 251, 0.6);
+  color: #61dafb;
+  box-shadow: 0 0 20px rgba(97, 218, 251, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.tab-button.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.modal-header h2 {
+  color: #61dafb;
+  font-family: "Pretendard", sans-serif;
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(97, 218, 251, 0.5);
+}
+
+.modal-body {
+  padding: 30px 40px 40px;
+}
+
+.modal-info {
+  color: #fff;
+  font-family: "Pretendard", sans-serif;
+  line-height: 1.6;
+}
+
+.modal-info h3 {
+  color: #ceec29;
+  font-size: 1.9rem;
+  font-weight: 400;
+  margin: 0 0 20px 0;
+  text-shadow: 0 0 15px rgba(206, 236, 41, 0.3);
+  position: relative;
+}
+
+.modal-info h4 {
+  color: #61dafb;
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 25px 0 15px 0;
+  text-shadow: 0 0 10px rgba(97, 218, 251, 0.3);
+}
+
+.modal-info p {
+  color: #8892b1;
+  font-size: 1.3rem;
+  margin: 0 0 15px 0;
+  font-weight: 300;
+}
+
+.tech-stack,
+.features,
+.contact-info {
+  margin-bottom: 25px;
+}
+
+.tech-category {
+  margin-bottom: 20px;
+}
+
+.feature-category {
+  margin-bottom: 20px;
+}
+
+.tech-category h5,
+.feature-category h5 {
+  color: #ceec29;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 15px 0 10px 0;
+  text-shadow: 0 0 8px rgba(206, 236, 41, 0.3);
+}
+
+.tech-stack ul,
+.features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-stack li,
+.features li {
+  color: #e6f1ff;
+  font-size: 1.2rem;
+  margin: 8px 0;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  cursor: default !important; /* 텍스트 선택 가능한 기본 커서 */
+}
+
+.tech-stack li:hover,
+.features li:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(97, 218, 251, 0.3);
+  transform: translateX(5px);
+  cursor: default !important; /* 호버 시에도 기본 커서 유지 */
+}
+
+.tech-stack li strong {
+  color: #61dafb;
+  font-weight: 500;
+}
+
+/* 스크롤바 스타일링 */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(97, 218, 251, 0.3);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(97, 218, 251, 0.5);
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    margin: 20px;
+    max-height: 85vh;
+  }
+
+  .modal-header {
+    padding: 20px 20px 15px;
+  }
+
+  .modal-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-close {
+    top: 10px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+
+  .tab-navigation {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tab-button {
+    padding: 10px 20px;
+    font-size: 0.8rem;
+  }
+}
+
+/* About Me 섹션 전용 스타일 */
+.about-section {
+  margin-top: 20px;
+}
+
+.about-section h4 {
+  color: #ceec29;
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin: 25px 0 15px 0;
+  text-shadow: 0 0 10px rgba(206, 236, 41, 0.3);
+}
+
+.about-section p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  opacity: 0.9;
+  line-height: 1.7;
+}
+
+.about-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.about-section ul li {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-section ul li:hover {
+  background: rgba(97, 218, 251, 0.1);
+  border-color: rgba(97, 218, 251, 0.3);
+  transform: translateX(5px);
+  box-shadow: 0 2px 10px rgba(97, 218, 251, 0.2);
+}
+
+.about-section ul li::before {
+  content: "▸";
+  color: #61dafb;
+  margin-right: 10px;
+  font-weight: bold;
+}

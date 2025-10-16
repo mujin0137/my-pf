@@ -1,0 +1,104 @@
+/* 컨텐츠가 처음 등장할 때 부드럽게 페이드되고 오른쪽으로 슬라이드 아웃 애니메이션 */
+
+.cube-container:after {
+  content: "👆 먼저 주사위를 우클릭 해주세요 !";
+  position: absolute;
+  top: 200px;
+  left: 65%;
+  transform: translateY(24px) scale(0.98);
+  opacity: 0;
+  animation: fadeInThenSlideOut 8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(194, 168, 245, 0.15) 100%
+  );
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1.2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  padding: 12px 24px;
+  color: #3d3252;
+  font-family: "Pretendard", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  text-shadow: 0 0 15px rgba(194, 168, 245, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(37, 42, 111, 0.13);
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 100;
+  letter-spacing: 0.5px;
+}
+
+@keyframes fadeInThenSlideOut {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100vw) scale(0.98);
+  }
+}
+
+/* 컨텐츠가 처음 등장할 때 부드럽게 페이드되고 왼쪽으로 슬라이드 아웃 애니메이션 */
+
+.cube-container .cube-hint-left:after {
+  content: "👆 그 다음 주사위를 좌클릭 해주세요 !";
+  position: absolute;
+  top: 350px;
+  left: 15%;
+  transform: translateY(24px) scale(0.98);
+  opacity: 0;
+  animation: fadeInThenSlideOutLeft 8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s
+    forwards;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(194, 168, 245, 0.15) 100%
+  );
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1.2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  padding: 12px 24px;
+  color: #3d3252;
+  font-family: "Pretendard", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  text-shadow: 0 0 15px rgba(194, 168, 245, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(37, 42, 111, 0.13);
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 100;
+  letter-spacing: 0.5px;
+}
+
+/* 왼쪽으로 슬라이드 아웃되는 애니메이션 */
+
+@keyframes fadeInThenSlideOutLeft {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100vw) scale(0.98);
+  }
+}

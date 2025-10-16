@@ -1,16 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "./CSS/index.css";
-import App from "./App";
+// import "./CSS/index.css";
+import { HashRouter } from "react-router-dom";
 import reportWebVitals from "./reportWebVitals";
-import App08 from "./App08"; // App08 컴포넌트 임포트
+import App from "./App"; // App08 컴포넌트 임포트
 
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement
 );
+
 root.render(
   <React.StrictMode>
-    <App08 />
+    <HashRouter>
+      <App />
+    </HashRouter>
   </React.StrictMode>
 );
 

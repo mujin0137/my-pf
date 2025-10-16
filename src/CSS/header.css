@@ -1,28 +1,106 @@
+.nav-right li a {
+  color: inherit;
+}
+
+.nav-right li:nth-child(3) {
+  transition: transform 0.2s;
+}
+
+a {
+  text-decoration: none;
+}
+
 .header {
-  width: 1500px;
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "pretendard";
-  font-weight: 300;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(37, 42, 111, 0.13);
+  transition: background 0.3s, box-shadow 0.3s;
+  position: absolute;
+  z-index: 10;
+  border-radius: 999px;
+  margin-top: 20px;
+  height: 80px;
+}
+
+.header.project-mode canvas:hover {
+  scale: 1.2;
 }
 
 .nav-right {
   list-style: none;
   display: flex;
-  gap: 20px;
+  gap: 30px;
+  position: absolute;
+  left: 1100px;
 }
 
 .nav-right li {
-  color: #8892b1;
-  cursor: pointer;
+  color: #fff;
+  font-size: 20px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
 }
 
-.nav-right li:hover {
+.nav-right li:nth-child(3):hover {
   color: #61dafb;
   transition: 0.7s;
+  transform: scale(1.08);
+}
+
+.nav-right li:nth-child(4):hover {
+  color: #61dafb;
+  transition: 0.7s;
+  transform: scale(1.08);
 }
 
 .nav-right li span {
   color: #61dafb;
+  display: block;
+}
+
+/* 프로젝트 페이지에서 헤더 색상 변경 */
+.header.project-mode {
+  margin-top: 20px;
+  background-color: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 999px;
+}
+
+.header.project-mode .nav-right li {
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.header.project-mode .nav-right li span {
+  color: #3d3252;
+}
+
+canvas {
+  z-index: 1;
+  margin-top: 30px;
+}
+
+/* Contact 페이지에서 헤더 색상 변경 */
+.header.contact-mode .nav-right li {
+  color: black;
+}
+
+.header.contact-mode .nav-right li a {
+  color: black;
+}
+
+.header.contact-mode .nav-right li span {
+  /* color: black; */
 }
